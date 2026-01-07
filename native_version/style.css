@@ -145,6 +145,8 @@ body.dark-mode #stopwatch-toggle-btn.btn-active {
     font-family: inherit;
     padding: 1rem 0;
     transition: all 0.3s;
+    line-height: 1;
+    letter-spacing: -0.05em;
 }
 
 body.light-mode #goal-input { border-color: #18181b; color: #18181b; }
@@ -158,6 +160,8 @@ body.dark-mode #goal-input { border-color: #eab308; color: white; }
     text-transform: uppercase;
     padding: 1vw 4vw;
     transition: transform 0.5s, box-shadow 0.3s;
+    line-height: 1;
+    letter-spacing: -0.05em;
 }
 
 #goal-display:hover {

@@ -1,0 +1,406 @@
+:root {
+    --bg-light: #fafafa;
+    --text-light: #18181b; /* zinc-900 */
+    --bg-dark: #09090b; /* zinc-950 */
+    --text-dark: #f4f4f5; /* zinc-100 */
+    
+    --accent-light: #e4e4e7; /* zinc-200 */
+    --accent-dark: #27272a; /* zinc-800 */
+    
+    --yellow-400: #facc15;
+    
+    --transition-speed: 0.3s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+::selection {
+    background-color: var(--yellow-400);
+    color: black;
+}
+
+/* Light Mode Defaults */
+body.light-mode {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding: 12vh 5vh 5vh 5vh;
+}
+
+/* Controls */
+.controls {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    display: flex;
+    gap: 1rem;
+    z-index: 50;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.controls button {
+    padding: 1rem;
+    border-radius: 9999px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.controls button:hover {
+    transform: scale(1.1);
+}
+
+.controls button:active {
+    transform: scale(0.95);
+}
+
+body.light-mode .controls button {
+    background-color: white;
+    color: #52525b; /* zinc-600 */
+    border: 1px solid #e4e4e7;
+}
+
+body.dark-mode .controls button {
+    background-color: var(--accent-dark);
+    color: #d4d4d8; /* zinc-300 */
+    box-shadow: none;
+}
+
+/* Specific button styles */
+body.dark-mode #theme-btn {
+    color: var(--yellow-400);
+}
+
+body.light-mode #stopwatch-toggle-btn.btn-active {
+    color: #6366f1; /* indigo-500 */
+    box-shadow: 0 0 0 2px #818cf8; /* ring indigo-400 */
+}
+body.dark-mode #stopwatch-toggle-btn.btn-active {
+    color: #818cf8; /* indigo-400 */
+    box-shadow: 0 0 0 2px #6366f1; /* ring indigo-500 */
+}
+
+
+/* Goal Section */
+.goal-section {
+    width: 100%;
+    flex: 1.5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: slideDown 1s ease-out;
+}
+
+.goal-container {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+}
+
+#goal-input {
+    width: 80%;
+    background: transparent;
+    border: none;
+    border-bottom: 1vw solid;
+    font-size: 9vw;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    outline: none;
+    color: inherit;
+    font-family: inherit;
+    padding: 1rem 0;
+    transition: all 0.3s;
+}
+
+body.light-mode #goal-input { border-color: #18181b; color: #18181b; }
+body.dark-mode #goal-input { border-color: #eab308; color: white; }
+
+/* Goal Display (Static Yellow Box) */
+#goal-display {
+    display: inline-block;
+    font-size: 10vw;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 1vw 4vw;
+    transition: transform 0.5s, box-shadow 0.3s;
+}
+
+#goal-display:hover {
+    transform: scale(1.02);
+}
+
+body.light-mode #goal-display {
+    background-color: #18181b;
+    color: #facc15;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+body.dark-mode #goal-display {
+    background-color: #eab308;
+    color: #09090b;
+    box-shadow: 0 20px 50px rgba(234,179,8,0.3);
+}
+
+/* Clock Section */
+.clock-section {
+    width: 100%;
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2vh; /* Reduced from 10vh */
+    animation: zoomIn 1s ease-out 0.2s backwards;
+}
+
+#clock-display {
+    text-align: center;
+    user-select: none;
+    cursor: pointer;
+}
+
+.time-text {
+    font-size: 15vw;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+}
+
+.date-text {
+    font-size: 2vw;
+    font-weight: 500;
+    margin-top: 1rem;
+    letter-spacing: 0.05em;
+    opacity: 0.8;
+}
+
+body.light-mode .time-text { color: #18181b; }
+body.dark-mode .time-text { color: white; }
+
+/* Branding */
+footer {
+    font-size: 1vw;
+    font-weight: 700;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    opacity: 0.2;
+    transition: opacity 0.5s;
+}
+
+footer:hover {
+    opacity: 1;
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
+
+/* Stopwatch */
+.stopwatch {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    z-index: 40;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    width: 20rem;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    user-select: none;
+    animation: slideUpFade 0.5s ease-out;
+}
+
+body.light-mode .stopwatch {
+    background-color: rgba(255,255,255,0.4);
+    border-color: rgba(255,255,255,0.5);
+    color: #27272a;
+}
+
+body.dark-mode .stopwatch {
+    background-color: rgba(24, 24, 27, 0.4);
+    border-color: rgba(63, 63, 70, 0.5);
+    color: #f4f4f5;
+    box-shadow: 0 20px 40px rgba(9, 9, 11, 0.5);
+}
+
+.stopwatch-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    opacity: 0.6;
+}
+
+.stopwatch-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: currentColor;
+    opacity: 0.3;
+}
+
+.status-dot.active {
+    background-color: #22c55e;
+    opacity: 1;
+    animation: pulse 2s infinite;
+}
+
+.stopwatch-time {
+    font-size: 3rem;
+    font-family: monospace;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+    font-variant-numeric: tabular-nums;
+}
+
+.stopwatch-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.stopwatch-controls button {
+    border-radius: 50%;
+    padding: 1rem;
+    transition: all 0.2s;
+}
+
+/* Reset Button */
+#sw-reset {
+    color: #a1a1aa;
+}
+body.light-mode #sw-reset { background: white; border: 1px solid #f4f4f5; }
+body.dark-mode #sw-reset { background: #27272a; }
+#sw-reset:hover { color: #ef4444; }
+
+/* Start/Pause Button */
+#sw-start {
+    padding: 1.25rem;
+    color: white;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+#sw-start.start-mode { background-color: #6366f1; /* indigo */ }
+#sw-start.start-mode:hover { background-color: #4f46e5; }
+#sw-start.pause-mode { background-color: #f59e0b; /* amber */ }
+#sw-start.pause-mode:hover { background-color: #d97706; }
+
+/* Lap Button */
+#sw-lap {
+    color: #a1a1aa;
+}
+body.light-mode #sw-lap { background: white; border: 1px solid #f4f4f5; }
+body.dark-mode #sw-lap { background: #27272a; }
+#sw-lap:hover { color: #6366f1; }
+#sw-lap:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Laps List */
+.laps-container {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid;
+    max-height: 8rem;
+    overflow-y: auto;
+    font-size: 0.875rem;
+}
+
+body.light-mode .laps-container { border-color: rgba(228, 228, 231, 0.5); }
+body.dark-mode .laps-container { border-color: rgba(39, 39, 42, 1); }
+
+/* Scrollbar styling */
+.laps-container::-webkit-scrollbar {
+    width: 4px;
+}
+.laps-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+.laps-container::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.1);
+    border-radius: 2px;
+}
+body.dark-mode .laps-container::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+}
+
+.lap-item {
+    display: flex;
+    justify-content: space-between;
+    font-family: monospace;
+    opacity: 0.6;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+}
+.lap-item:hover { opacity: 1; background-color: rgba(0,0,0,0.05); }
+body.dark-mode .lap-item:hover { background-color: rgba(255,255,255,0.05); }
+
+/* Animations */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-2rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(2.5rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}

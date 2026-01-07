@@ -1,78 +1,77 @@
 @echo off
-cd /d %~dp0
+setlocal enabledelayedexpansion
+cd /d "%~dp0"
+title Focus Horizon Launcher
 
 echo ===========================================
-echo       Focus Horizon Launcher
+echo       Focus Horizon Launcher (React)
 echo ===========================================
-
-REM ----------------------------------------------------------------
-REM 1. 嘗試啟用 Conda 環境
-REM ----------------------------------------------------------------
-echo [INFO] Searching for Conda environment...
-
-REM 檢查常見安裝路徑
-set "CONDA_ACTIVATE="
-
-if exist "C:\ProgramData\anaconda3\Scripts\activate.bat" (
-    set "CONDA_ACTIVATE=C:\ProgramData\anaconda3\Scripts\activate.bat"
-)
-
-if exist "%USERPROFILE%\anaconda3\Scripts\activate.bat" (
-    set "CONDA_ACTIVATE=%USERPROFILE%\anaconda3\Scripts\activate.bat"
-)
-
-if exist "%USERPROFILE%\miniconda3\Scripts\activate.bat" (
-    set "CONDA_ACTIVATE=%USERPROFILE%\miniconda3\Scripts\activate.bat"
-)
-
-if defined CONDA_ACTIVATE (
-    echo [INFO] Found Conda at: %CONDA_ACTIVATE%
-    echo [INFO] Activating 'PY311_General'...
-    call "%CONDA_ACTIVATE%" PY311_General
-    if errorlevel 1 (
-        echo [WARNING] Failed to activate environment.
-    ) else (
-        echo [SUCCESS] Environment activated.
-    )
-) else (
-    echo [WARNING] Conda 'activate.bat' not found in common locations.
-    echo [INFO] Trying system 'conda' command...
-    call conda activate PY311_General 2>nul
-    if errorlevel 1 (
-        echo [WARNING] System 'conda' command failed or not found. Continuing with default environment.
-    )
-)
-
-REM ----------------------------------------------------------------
-REM 2. 檢查依賴並啟動
-REM ----------------------------------------------------------------
 echo.
-echo [INFO] Checking dependencies...
 
-if not exist node_modules (
-    echo [INFO] First time setup: Installing dependencies...
-    call npm install
-    if errorlevel 1 (
-        echo [ERROR] npm install failed!
-        pause
-        exit /b 1
-    )
-)
+REM ----------------------------------------------------------------
+REM 1. 檢查 Node.js
+REM ----------------------------------------------------------------
+node --version >nul 2>&1
+if %errorlevel% neq 0 goto NoNode
 
+echo [INFO] Node.js is installed.
+
+REM ----------------------------------------------------------------
+REM 2. 檢查依賴
+REM ----------------------------------------------------------------
+if exist node_modules goto StartServer
+
+echo.
+echo [INFO] First time setup detected.
+echo [INFO] Installing dependencies...
+call npm install
+if %errorlevel% neq 0 goto InstallFail
+
+echo [SUCCESS] Dependencies installed.
+
+REM ----------------------------------------------------------------
+REM 3. 啟動伺服器
+REM ----------------------------------------------------------------
+:StartServer
 echo.
 echo [INFO] Starting web server...
-echo [INFO] Opening browser...
+echo [INFO] Browser should open automatically...
+echo [INFO] (Press Ctrl+C to stop the server)
 echo.
 
 call npm run dev
+if %errorlevel% neq 0 goto ServerFail
 
-if errorlevel 1 (
-    echo.
-    echo [ERROR] Server stopped with error code %errorlevel%.
-)
+goto End
 
+REM ----------------------------------------------------------------
+REM 錯誤處理區
+REM ----------------------------------------------------------------
+
+:NoNode
 echo.
-echo ===========================================
-echo       Server has stopped.
-echo ===========================================
+echo [ERROR] Node.js is not found!
+echo Please download and install it from: https://nodejs.org/
+echo.
+pause
+exit /b 1
+
+:InstallFail
+echo.
+echo [ERROR] 'npm install' failed.
+echo Please check your internet connection.
+echo.
+pause
+exit /b 1
+
+:ServerFail
+echo.
+echo [ERROR] Server process stopped unexpectedly.
+echo.
+pause
+exit /b 1
+
+:End
+echo.
+echo [INFO] Session ended.
 pause

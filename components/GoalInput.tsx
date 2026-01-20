@@ -54,10 +54,10 @@ const GoalInput: React.FC<GoalInputProps> = ({ goal, setGoal, isDarkMode }) => {
       ) : (
         <div className="relative inline-block transition-transform duration-500 hover:scale-[1.02]">
           <span 
-            className={`inline-block px-4 py-2 md:px-[4vw] md:py-[1vw] font-black uppercase tracking-tighter leading-none transition-all duration-300 text-[13vw] md:text-[10vw] ${
+            className={`inline-block rounded-xl px-4 py-2 md:px-[4vw] md:py-[1vw] font-black uppercase tracking-tighter leading-none transition-all duration-300 text-[13vw] md:text-[10vw] ${
               isDarkMode 
-                ? 'bg-yellow-500 text-zinc-950 shadow-[0_20px_50px_rgba(234,179,8,0.3)]' 
-                : 'bg-zinc-900 text-yellow-400 shadow-[0_20px_50px_rgba(0,0,0,0.2)]'
+                ? 'bg-yellow-500 text-zinc-950 shadow-[0_0_60px_50px_rgba(234,179,8,0.3)]' 
+                : 'bg-zinc-900 text-yellow-400 shadow-[0_20px_20px_rgba(0,0,0,0.4)]'
             }`}
           >
             {goal}

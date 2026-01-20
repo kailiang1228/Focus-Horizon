@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/Focus-Horizon/sw.js', { scope: '/Focus-Horizon/' })})}

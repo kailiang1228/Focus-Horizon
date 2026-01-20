@@ -69,7 +69,7 @@ const Stopwatch: React.FC<StopwatchProps> = ({ isDarkMode, onClose }) => {
   };
 
   return (
-    <div className={`fixed bottom-8 left-8 z-40 p-6 rounded-3xl shadow-2xl backdrop-blur-xl border transition-all duration-300 w-80 animate-in slide-in-from-bottom-10 fade-in duration-500 hover:shadow-3xl ring-1 ring-white/20 select-none ${
+    <div className={`fixed bottom-4 left-4 right-4 md:right-auto md:w-80 md:left-8 md:bottom-8 z-40 p-6 rounded-3xl shadow-2xl backdrop-blur-xl border transition-all duration-300 animate-in slide-in-from-bottom-10 fade-in duration-500 hover:shadow-3xl ring-1 ring-white/20 select-none ${
       isDarkMode 
         ? 'bg-zinc-900/40 border-zinc-700/50 text-zinc-100 shadow-zinc-950/50' 
         : 'bg-white/40 border-white/50 text-zinc-800 shadow-zinc-200/50'

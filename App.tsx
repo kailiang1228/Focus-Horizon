@@ -59,38 +59,38 @@ const App: React.FC = () => {
 
   return (
     <div 
-      className={`h-screen w-screen flex flex-col items-center justify-between transition-theme selection:bg-yellow-400 selection:text-black pb-[5vh] px-[5vh] pt-[12vh] ${
+      className={`h-screen w-screen flex flex-col items-center justify-between transition-theme selection:bg-yellow-400 selection:text-black pb-4 md:pb-[5vh] px-4 md:px-[5vh] pt-20 md:pt-[12vh] ${
         isDarkMode ? 'bg-zinc-950 text-zinc-100' : 'bg-zinc-50 text-zinc-900'
       }`}
     >
       {/* Controls Overlay */}
-      <div className="fixed top-8 right-8 flex gap-4 z-50">
+      <div className="fixed top-4 right-4 md:top-8 md:right-8 flex gap-2 md:gap-4 z-50">
         <button
           onClick={toggleTheme}
-          className={`p-4 rounded-full transition-all duration-300 hover:scale-110 active:scale-95 ${
+          className={`p-3 md:p-4 rounded-full transition-all duration-300 hover:scale-110 active:scale-95 ${
             isDarkMode ? 'bg-zinc-800 text-yellow-400 hover:bg-zinc-700' : 'bg-white shadow-lg text-zinc-600 hover:shadow-xl border border-zinc-200'
           }`}
           title="切換主題"
         >
-          {isDarkMode ? <Sun size={24} /> : <Moon size={24} />}
+          {isDarkMode ? <Sun size={20} className="md:w-6 md:h-6" /> : <Moon size={20} className="md:w-6 md:h-6" />}
         </button>
         <button
           onClick={toggleStopwatch}
-          className={`p-4 rounded-full transition-all duration-300 hover:scale-110 active:scale-95 ${
+          className={`p-3 md:p-4 rounded-full transition-all duration-300 hover:scale-110 active:scale-95 ${
             isDarkMode ? 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700' : 'bg-white shadow-lg text-zinc-600 hover:shadow-xl border border-zinc-200'
           } ${showStopwatch ? (isDarkMode ? 'ring-2 ring-indigo-500 text-indigo-400' : 'ring-2 ring-indigo-400 text-indigo-500') : ''}`}
           title="計時器"
         >
-          <Timer size={24} />
+          <Timer size={20} className="md:w-6 md:h-6" />
         </button>
         <button
           onClick={toggleFullscreen}
-          className={`p-4 rounded-full transition-all duration-300 hover:scale-110 active:scale-95 ${
+          className={`p-3 md:p-4 rounded-full transition-all duration-300 hover:scale-110 active:scale-95 ${
             isDarkMode ? 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700' : 'bg-white shadow-lg text-zinc-600 hover:shadow-xl border border-zinc-200'
           }`}
           title="全螢幕"
         >
-          {isFullscreen ? <Minimize size={24} /> : <Maximize size={24} />}
+          {isFullscreen ? <Minimize size={20} className="md:w-6 md:h-6" /> : <Maximize size={20} className="md:w-6 md:h-6" />}
         </button>
       </div>
 
@@ -100,12 +100,12 @@ const App: React.FC = () => {
       </section>
 
       {/* 2. Clock and Date: Center and Bottom Section */}
-      <section className="w-full flex flex-col justify-center items-center flex-[2] animate-in fade-in zoom-in-95 duration-1000 delay-200 fill-mode-both mt-[10vh]">
+      <section className="w-full flex flex-col justify-center items-center flex-[2] animate-in fade-in zoom-in-95 duration-1000 delay-200 fill-mode-both mt-8 md:mt-[10vh]">
         <DigitalClock isDarkMode={isDarkMode} />
       </section>
 
       {/* Branding */}
-      <footer className={`text-[1vw] font-bold tracking-[0.5em] uppercase transition-opacity duration-500 opacity-20 hover:opacity-100 ${
+      <footer className={`text-xs md:text-[1vw] font-bold tracking-[0.5em] uppercase transition-opacity duration-500 opacity-40 md:opacity-20 hover:opacity-100 ${
         isDarkMode ? 'text-zinc-700' : 'text-zinc-300'
       }`}>
         Focus Horizon

@@ -45,8 +45,7 @@ const DigitalClock: React.FC<DigitalClockProps> = ({ isDarkMode }) => {
     <div className="flex flex-col items-center w-full">
       {/* Time Display - The massive hero */}
       <div 
-        style={{ fontSize: '15vw' }}
-        className={`font-black tracking-tighter leading-none select-none mb-[2vh] ${
+        className={`font-black tracking-tighter leading-none select-none mb-[2vh] text-[18vw] md:text-[15vw] ${
           isDarkMode ? 'text-white' : 'text-zinc-900'
         }`}
       >
@@ -57,8 +56,7 @@ const DigitalClock: React.FC<DigitalClockProps> = ({ isDarkMode }) => {
 
       {/* Date Display */}
       <div 
-        style={{ fontSize: '3vw' }}
-        className={`font-bold tracking-widest uppercase opacity-80 ${
+        className={`font-bold tracking-widest uppercase opacity-80 text-lg md:text-[3vw] ${
           isDarkMode ? 'text-zinc-400' : 'text-zinc-500'
         }`}
       >
